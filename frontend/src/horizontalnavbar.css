@@ -71,7 +71,7 @@
     justify-content: flex-end;
 }
 .signOutButton{
-    color: #2e2e2e;
+    color: #3c3c3c;
     background-color: transparent;
     gap: clamp(0.6rem, 2vw, 2rem);
     border: none;

@@ -104,6 +104,12 @@
     flex: 1;
     gap: 0.5rem;
 }
+@media (max-width: 40rem){
+    .landingPageThreeTextContainer{
+        display: flex;
+        flex-direction: column;
+    }
+}
 .landingPageHeaderText{
     font-size: clamp(0.7rem, 1.5vw, 1rem);
     color: white;
