@@ -16,14 +16,15 @@
     margin-top: 0.5rem;
     display: grid;
     width: 95%;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(6, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
     grid-gap: 1px;
 }
 .weekDatesContainer{
     margin-top: 2rem;
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
     width: 95%;
 }
 .popUpDividerLineOne{
@@ -40,9 +41,17 @@
 .weekDates {
     color: white;
     display: flex;
-    font-size: clamp(0.5rem, 2vw, 0.9rem);
+    font-size: clamp(0.5rem, 1.5vw, 0.9rem);
     align-items: center;
     justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.dayShort{ display: none; }
+@media (max-width: 600px){
+    .dayLong{ display: none; }
+    .dayShort{ display: inline; }
 }
 .monthAndYearTitle{
     color:white;
@@ -67,6 +76,7 @@
     color: white;
     border-radius: 0.3rem;
 }
+
 .calendarForwardButton{
     width: clamp(1.2rem, 3vw, 2rem);
     height: clamp(1.2rem, 3vw, 2rem);
@@ -113,7 +123,7 @@
     background-color: rgb(30, 30, 30);
 
     --pad: clamp(0.7rem, 2vw, 1rem);
-    --font: clamp(1rem, 2vw, 1rem);
+    --font: clamp(0.8rem, 2vw, 1rem);
     --line: calc(var(--font) * 1.4);
 }
 .chatSectionContainer{
@@ -142,7 +152,7 @@
     resize: none;
     overflow-y: auto;
     max-height: 8rem;
-    font-size: var(--font);
+    font-size: max(16px, var(--font));
     line-height: var(--line);
     padding: var(--pad);
     padding-right: 0;
@@ -196,6 +206,8 @@
     box-sizing: border-box;
     font-size: clamp(0.7rem, 2vw, 0.8rem);
     border-radius: 0.3rem;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 .selectedDatesContainer{
     display: flex;
@@ -208,6 +220,9 @@
 }
 .selectedDatesText{
     display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
     color: white;
     background-color: transparent;
     font-size: clamp(0.7rem, 2vw, 0.8rem);
@@ -215,10 +230,13 @@
     align-items: center;
     gap: 0.5rem;
     border-radius: 0.3rem;
+    scrollbar-width: none;
 }
+.selectedDatesText::-webkit-scrollbar{ display: none; }
 .selectedDatesTextInnerContainer{
     display: flex;
     gap: 0.5rem;
+    flex-wrap: nowrap;
 }
 .selectStateButton{
     flex-shrink: 0;
@@ -305,6 +323,7 @@
     box-sizing: border-box;
     border:none;
     color: #3e3e3e;
+    flex-shrink: 0;
 }
 .waitingReplyContainer{
     min-height: 61dvh;

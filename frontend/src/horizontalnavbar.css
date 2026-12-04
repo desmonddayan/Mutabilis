@@ -76,7 +76,7 @@
     gap: clamp(0.6rem, 2vw, 2rem);
     border: none;
     border-radius: 0.5rem;
-    font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+    font-size: clamp(0.6rem, 1vw, 0.8rem);
 }
 .divider{
     border: none;

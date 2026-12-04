@@ -193,13 +193,12 @@ function TrackPage({session}){
                     </div>
                     <hr className="popUpDividerLineOne"></hr>
                     <div className="weekDatesContainer">
-                        <p className="weekDates">Monday</p>
-                        <p className="weekDates">Tuesday</p>
-                        <p className="weekDates">Wednesday</p>
-                        <p className="weekDates">Thursday</p>
-                        <p className="weekDates">Friday</p>
-                        <p className="weekDates">Saturday</p>
-                        <p className="weekDates">Sunday</p>
+                        {["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(day => (
+                            <p className="weekDates" key={day}>
+                                <span className="dayLong">{day}</span>
+                                <span className="dayShort">{day.slice(0, 3)}</span>
+                            </p>
+                        ))}
                     </div>
                     <div className='calendarGrid'>
                         {Array.from({ length: 42 }, (_, i) => {
