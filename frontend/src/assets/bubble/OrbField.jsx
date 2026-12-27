@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { makeOrbGL } from "./orbGL";
+import { makeOrbGL } from "./orbGL.js";
 import "./OrbField.css";
 
 export const PALETTES = [
