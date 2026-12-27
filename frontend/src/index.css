@@ -6,6 +6,11 @@
 }
 body {
     background-color: #090909;
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.55;
+}
+h1, h2 {
+    font-family: Manrope, Inter, system-ui, sans-serif;
 }
 button {
     cursor: pointer;

@@ -1,9 +1,11 @@
 .navbar{
     display: flex;
     align-items: center;
+    background-color: transparent;
     justify-content: space-between;
     width: 100%;
-    padding: 0.7rem 0;
+    position: relative;
+    padding: clamp(0.8rem, 2vw, 1rem) 0 0 0;
 }
 .websiteName{
     font-size: 1.2rem;
@@ -16,29 +18,36 @@
     display: flex;
     align-items: center;
     color: white;
-    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
     flex: 1;
     margin-left: 2rem;
 }
-.landingPageHeaderContainer2{
-    display: flex;
-    flex: 1;
-}
+
 .landingPageHeaderContainer3{
     display: flex;
     justify-content: flex-end;
     align-items: center;
     flex: 1;
 }
-.signUpButton{
+.signUpButtonnavbar{
     color: white;
     background-color: #1577FF;
-    padding: clamp(0.2rem, 2vw, 0.3rem) clamp(1rem, 2vw, 1.5rem);
+    padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.6rem, 1vw, 1.2rem);
     border: none;
-    border-radius: 0.2rem;
-    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    border-radius: 0.5rem;
     margin-right: 2rem;
 }
+.signUpButtonhero{
+    color: #000000;
+    background-color: #ffffff;
+    height: clamp(3rem, 4vw, 5rem);
+    border: none;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    border-radius: 999px;
+    padding: 0 clamp(1rem, 2vw, 2rem);
+}
+
 .privacyPolicyContainer{
     width: 100%;
     display: flex;
@@ -60,19 +69,39 @@
 }
 .landingPageScreen{
     display: flex;
+    position: relative;
+    overflow: hidden;
     align-items: center;
     justify-content: center;
     width: 100%;
-    margin-bottom: clamp(2rem, 2vw, 5rem);
+    margin-bottom: clamp(10rem, 15vw, 25rem);
+    height: 100vh;
 }
 
 .landingPageContainer{
     display: flex;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     flex-direction: column;
     gap: clamp(1rem, 2vw, 3rem);
     width: 80%;
+}
+.landingPageExplanationText{
+    color: #b6b6b6;
+    text-align: center;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    max-width: 52ch;
+    width: 80%;
+}
+.LandingPageTextContainer{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 .landingPageScreenInformation{
     display: flex;
@@ -119,12 +148,49 @@
     font-size: clamp(0.6rem, 1vw, 0.9rem);
 }
 .mutabilisLandingPageText{
-    font-size: clamp(3rem, 21vw, 25rem);
+    font-size: clamp(3rem, 6vw, 9rem);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     color: white;
 }
 .animationContainer{
     display: flex;
-    width: 100%;
+    width: 80%;
     align-items: center;
     justify-content: center;
+    margin: 10rem auto;
+}
+.landingPageDemoRedirectButton{
+    color: #ffffff;
+    border: 1px solid #323232;
+    background-color: #131313;
+    padding: 0 clamp(1rem, 2vw, 2rem);
+    height: clamp(3rem, 4vw, 5rem);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    border-radius: 999px;
+}
+.heroButtonContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+}
+.landingPageRedirectButtonContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mutabilisLandingPageText,
+.landingPageExplanationText,
+.heroButtonContainer button {
+    pointer-events: auto;
+}
+.mutabilisLandingPageText,
+.landingPageExplanationText {
+    width: fit-content;
+    margin-inline: auto;
 }

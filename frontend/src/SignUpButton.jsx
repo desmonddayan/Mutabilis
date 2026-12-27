@@ -1,7 +1,7 @@
 import { supabase } from "./supabaseClient.js"
 import './landingpage.css'
 
-function SignUpButton(){
+function SignUpButton({text, version}){
 
     async function signUpWithGoogle(){
 
@@ -16,7 +16,7 @@ function SignUpButton(){
 
 
     return(
-        <button className="signUpButton" onClick={() => signUpWithGoogle()}>Sign Up</button>
+        <button className={`signUpButton${version}`} onClick={() => signUpWithGoogle()}>{text}</button>
     )
 }
 export default SignUpButton;
