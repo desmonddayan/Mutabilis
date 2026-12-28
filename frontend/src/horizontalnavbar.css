@@ -1,88 +1,121 @@
-.applicationnavbar{
-    width: 100%;
-    display: flex;
-    background-color: #090909;
-    border:none;
-    align-items: center;
-    justify-content: center;
-    height: 5vh;
-    z-index: 999;
+:root {
+    --nav-w: 10rem;
+    --nav-top: 1rem;
+    --nav-pad: 0.75rem;
+    --btn: 2.5rem;
+    --icon: 20px;
 }
-.positionFixedContainer{
-    width: 100%;
-    position: fixed;
-    z-index: 999;
-    top: 0;
-    left: 0;
-}
-.navbar-top{
-    display: flex;
-    flex: 1;
 
-    justify-content: center;
-    align-items: center;
-}
-.sideNavbarListContainer{
-    display: flex;
-    justify-content: center;
-}
-.sideNavbarButtonContainer{
-    display: flex;
-}
-.setHorizontalPadding{
-    width: 95%;
-    display: flex;
-    align-items: center;
-}
-.sideNavbarButton{
-    display: flex;
-    background-color: transparent;
-    border:none;
-    color: white;
+.applicationnavbar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: var(--nav-w);
+    flex: none;
     box-sizing: border-box;
-    border-radius: 0.5rem;
-    font-size: clamp(0.8rem, 2vw, 1rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--nav-top) var(--nav-pad);
+    background-color: #151515;
+    overflow: hidden;
+    transition: width 0.25s ease, padding 0.25s ease, visibility 0s;
+    z-index: 999;
 }
-.main{
-    overflow-y: auto;
+.applicationnavbar.collapsed {
+    width: 0;
+    padding-inline: 0;
+    visibility: hidden;
+    transition: width 0.25s ease, padding 0.25s ease, visibility 0s 0.25s;
 }
-.titleNextToLogo{
-    color: white;
-    font-size: clamp(0.8rem, 2vw, 1.1rem);
-}
-.logoTitleContainer{
+
+.titleNextToLogo {
+    margin: 0;
+    height: var(--btn);
+    line-height: 1;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    flex: 1;
+    padding-left: 0.5rem;
+    padding-right: calc(var(--btn) + 0.5rem);
+    color: white;
+    font-size: 1rem;
+    white-space: nowrap;
 }
-.navbarLink{
-    text-decoration: none;
+
+.signOutButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--btn);
+    padding: 0 0.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #a6a6a6;
+    font-size: 0.8rem;
+    white-space: nowrap;
     cursor: pointer;
 }
+.signOutButton:hover { background-color: #1f1f1f; }
 
-.bulletPointRemoval{
-    list-style: none;
-}
-.signOutButtonContainer{
-    display: flex;
-    align-items: center;
-    flex: 1;
-    justify-content: flex-end;
-}
-.signOutButton{
-    color: #3c3c3c;
-    background-color: transparent;
-    gap: clamp(0.6rem, 2vw, 2rem);
+.collapseButton {
+    position: fixed;
+    top: var(--nav-top);
+    left: calc(var(--nav-w) - var(--btn) - var(--nav-pad));
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    width: var(--btn);
+    height: var(--btn);
     border: none;
     border-radius: 0.5rem;
-    font-size: clamp(0.6rem, 1vw, 0.8rem);
+    background: #151515;
+    color: #a6a6a6;
+    cursor: pointer;
+    background: rgba(21, 21, 21, 0.5);
+    backdrop-filter: blur(8px);
+    transition: width 0.25s ease, height 0.25s ease;
+    -webkit-backdrop-filter: blur(8px);
 }
-.divider{
-    border: none;
-    width: 100%;
-    border-top: 1px solid rgb(39, 39, 39);
+.collapseButton[aria-expanded="false"] { left: var(--nav-pad); }
+.collapseButton:hover {
+    background: rgba(31, 31, 31, 0.7);
+    color: #ffffff;
 }
-.navbarLink.active{
-    display: none;
+
+.collapseButton svg,
+.signOutButton svg {
+    width: var(--icon);
+    height: var(--icon);
+    flex: none;
+    transition: transform 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+.collapseButton[aria-expanded="false"] {
+    left: var(--nav-pad);
+    --btn: 1.75rem;
+    --icon: 14px;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --nav-w: 70vw;
+    }
+    .applicationnavbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+    .applicationnavbar.collapsed { box-shadow: none; }
+    .navBackdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 998;
+        background: rgba(0, 0, 0, 0.5);
+        border: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .navBackdrop { display: none; }
 }

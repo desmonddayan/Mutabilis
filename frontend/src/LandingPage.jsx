@@ -3,6 +3,7 @@ import OrbField from "./assets/bubble/OrbField.jsx";
 import './landingpage.css'
 import DemoAnimation from "./assets/animation/DemoAnimation.jsx";
 import {Link} from "react-router-dom";
+import DemoSection from "./DemoSection.jsx";
 
 const BUBBLES = [
     { x: 11, y: 22, size: "clamp(152px, calc(124.5px + 7.32vw), 230px)" },
@@ -26,56 +27,49 @@ const BUBBLES = [
 function LandingPage() {
 
 
-  return (
+    return (
+        <>
+            <nav className="landingPageNavbarContainer">
+                <div className="landingPageNavbarName">Mutabilis</div>
+                <div className="landingPageNavbarButton"><SignUpButton text={"Start Tracking"} version={"navbar"} /></div>
+            </nav>
 
-    <>
-      <nav className="navbar">
-          <div className="landingPageHeaderContainer1">Mutabilis</div>
-          <div className="landingPageHeaderContainer3"><SignUpButton text={"Start Tracking"} version={"navbar"}/></div>
-      </nav>
-        <div className="landingPageScreen">
-            <OrbField bubbles={BUBBLES} />
-            <div className="landingPageContainer">
-                <div className='LandingPageTextContainer'>
-                    <h1 className="mutabilisLandingPageText">Your skin is Mutabilis.</h1>
-                    <h1 className="mutabilisLandingPageText">Know It.</h1>
-                </div>
-                <p className="landingPageExplanationText">Track your skin with only three photos and a diary entry everyday, and know what is truly affecting your skin.</p>
-                <div className="heroButtonContainer">
-                    <div className="landingPageRedirectButtonContainer"><SignUpButton text={"Start Tracking"} version={"hero"}/></div>
-                    <div className="landingPageRedirectButtonContainer"><button className="landingPageDemoRedirectButton">Watch the Demo</button></div>
-                </div>
-            </div>
-        </div>
-        <div className="animationContainer">
-            <DemoAnimation />
-        </div>
-        <div className="landingPageScreenInformation">
-            <div className="landingPageInformationContainer">
-                <hr className="landingPageDivider"/>
-                <div className="landingPageThreeTextContainer">
-                    <div className="individualLandingPageTextContainer">
-                        <div className="landingPageHeaderText">Three photos a day</div>
-                        <div className="landingPageDescriptionText">Take a front, left and right photo of your face daily to track changes over time and get AI analysis. </div>
+            <main>
+                <section className="landingPageScreen">
+                    <OrbField bubbles={BUBBLES} />
+                    <div className="landingPageContainer">
+                        <h1 className="mutabilisLandingPageText">Your skin is Mutabilis.<br />Know It.</h1>
+                        <p className="landingPageExplanationText">Track your skin with only three photos and a diary entry everyday, and know what is truly affecting your skin.</p>
+                        <div className="heroButtonContainer">
+                            <SignUpButton text={"Start Tracking"} version={"hero"} />
+                            <a href="#demo" className="landingPageDemoRedirectButton">Watch the Demo</a>
+                        </div>
                     </div>
-                    <div className="individualLandingPageTextContainer">
-                        <div className="landingPageHeaderText">A short diary</div>
-                        <div className="landingPageDescriptionText">Document the events of your day, what you ate, and what touched your face, you never know what lifestyle patterns may be affecting your skin.</div>
+                </section>
+
+                <section id="demo" className="demoSection">
+                    <div className="demoContainer">
+                        <h2 className="sectionTitle">Here's how to start.</h2>
+                        <DemoSection />
                     </div>
-                    <div className="individualLandingPageTextContainer">
-                        <div className="landingPageHeaderText">Ask about any day</div>
-                        <div className="landingPageDescriptionText">Select days on the calendar and ask why your skin went the way it did. Answers point to specific lifestyle patterns and products allowing you to be more confident about your skin.</div>
+                </section>
+                <section className="signUpButtonFooter">
+                    <div className="signUpFooterContainer">
+                        <h2 className="signUpButtonFooterText">Start your first week of tracking</h2>
+                        <div className="signUpButtonFooterContainer">
+                            <SignUpButton text={"Start Tracking"} version={"footer"}/>
+                        </div>
                     </div>
+                </section>
+            </main>
+
+            <footer className="landingPageFooterContainer">
+                <div className="privacyPolicyContainer">
+                    <Link to="/privacy" className="privacyPolicyLink">Privacy Policy</Link>
                 </div>
-            </div>
-        </div>
-        <div className="privacyPolicyContainer">
-            <div className="centerPrivacyPolicyContainer">
-                <Link to="/privacy" className="privacyPolicyLink">Privacy Policy</Link>
-            </div>
-        </div>
-    </>
-  )
+            </footer>
+        </>
+    );
 }
 
 export default LandingPage;

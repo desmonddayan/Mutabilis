@@ -1,196 +1,195 @@
-.navbar{
+.privacyPolicyContainer {
+    width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px));
+    margin-inline: auto;
+}
+.demoContainer{
+    width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px));
+    margin-inline: auto;
+}
+.demoSection {
+    padding-block: clamp(64px, 10vw, 128px);
+}
+.signUpButtonFooter{
+    padding-block: clamp(64px, 10vw, 128px);
+}
+.signUpFooterContainer{
+    width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px));
+    margin-inline: auto;
+    background-color: white;
+    border-radius: clamp(1.5rem, 6vw, 3rem);
+    padding: clamp(2rem, 7vw, 4rem) clamp(2rem, 7vw, 4rem);
+    gap: clamp(2rem, 6vw, 4rem);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+@media (max-width: 1100px) {
+    .signUpFooterContainer{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+.signUpButtonFooterText{
+    font-size: clamp(2rem, 4vw, 7rem);
+    max-width: 22ch;
+    line-height: clamp(2rem, 4vw, 7rem);
+}
+.sectionTitle{
+    margin: 0 0 clamp(24px, 4vw, 48px);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.landingPageNavbarContainer {
     display: flex;
     align-items: center;
-    background-color: transparent;
     justify-content: space-between;
-    width: 100%;
+    padding-inline: clamp(24px, 4vw, 48px);
     position: relative;
-    padding: clamp(0.8rem, 2vw, 1rem) 0 0 0;
+    background-color: transparent;
+    padding-top: clamp(0.8rem, 2vw, 1rem);
 }
-.websiteName{
+
+.websiteName {
     font-size: 1.2rem;
 }
-.topNavbarLink{
+
+.topNavbarLink {
     list-style: none;
     color: white;
 }
-.landingPageHeaderContainer1{
-    display: flex;
-    align-items: center;
-    color: white;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    flex: 1;
-    margin-left: 2rem;
+
+.navbarLine {
+    border: none;
+    border-top: 1px solid rgb(45, 45, 45);
 }
 
-.landingPageHeaderContainer3{
+.landingPageNavbarName {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    color: white;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.landingPageNavbarButton {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     flex: 1;
 }
-.signUpButtonnavbar{
-    color: white;
-    background-color: #1577FF;
-    padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.6rem, 1vw, 1.2rem);
-    border: none;
-    font-size: clamp(0.8rem, 1vw, 1rem);
-    border-radius: 0.5rem;
-    margin-right: 2rem;
-}
-.signUpButtonhero{
-    color: #000000;
-    background-color: #ffffff;
-    height: clamp(3rem, 4vw, 5rem);
-    border: none;
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
-    border-radius: 999px;
-    padding: 0 clamp(1rem, 2vw, 2rem);
-}
 
-.privacyPolicyContainer{
-    width: 100%;
+
+
+.landingPageScreen {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 5rem;
-}
-.centerPrivacyPolicyContainer{
-    width: 80%;
-}
-.privacyPolicyLink{
-    text-decoration: none;
-    color: #3e3e3e;
-    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
-}
-.navbarLine{
-    border: none;
-    border-top: 1px solid rgba(45,45,45);
-}
-.landingPageScreen{
-    display: flex;
     position: relative;
     overflow: hidden;
-    align-items: center;
-    justify-content: center;
     width: 100%;
-    margin-bottom: clamp(10rem, 15vw, 25rem);
-    height: 100vh;
+    min-height: 100svh;
 }
 
-.landingPageContainer{
+.landingPageContainer {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 3rem);
     position: relative;
     z-index: 1;
+    width: 80%;
     pointer-events: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: clamp(1rem, 2vw, 3rem);
-    width: 80%;
 }
-.landingPageExplanationText{
-    color: #b6b6b6;
-    text-align: center;
-    font-size: clamp(1rem, 1.5vw, 1.5rem);
-    max-width: 52ch;
-    width: 80%;
-}
-.LandingPageTextContainer{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-.landingPageScreenInformation{
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-direction: column;
-    margin-bottom: clamp(2rem, 2vw, 5rem);
-}
-.landingPageInformationContainer{
-    display: flex;
-    width: 80%;
-    flex-direction: column;
-}
-.landingPageThreeTextContainer{
-    display: flex;
-    width: 100%;
-    gap: clamp(0.5rem, 2vw, 3rem);
-    box-sizing: border-box;
-}
-.landingPageDivider{
-    width: 100%;
-    border: none;
-    border-top: 1px solid rgba(45,45,45);
-    margin-bottom: clamp(1rem, 2vw, 1.5rem);
-}
-.individualLandingPageTextContainer{
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 0.5rem;
-}
-@media (max-width: 40rem){
-    .landingPageThreeTextContainer{
-        display: flex;
-        flex-direction: column;
-    }
-}
-.landingPageHeaderText{
-    font-size: clamp(0.7rem, 1.5vw, 1rem);
-    color: white;
-}
-.landingPageDescriptionText{
-    color: #979797;
-    font-size: clamp(0.6rem, 1vw, 0.9rem);
-}
-.mutabilisLandingPageText{
+
+.mutabilisLandingPageText {
     font-size: clamp(3rem, 6vw, 9rem);
     font-weight: 900;
-    text-align: center;
     line-height: 1.02;
     letter-spacing: -0.02em;
+    text-align: center;
     text-wrap: balance;
     color: white;
 }
-.animationContainer{
-    display: flex;
-    width: 80%;
-    align-items: center;
-    justify-content: center;
-    margin: 10rem auto;
+
+.landingPageExplanationText {
+    max-width: 52ch;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    text-align: center;
+    color: #b6b6b6;
 }
-.landingPageDemoRedirectButton{
-    color: #ffffff;
-    border: 1px solid #323232;
-    background-color: #131313;
-    padding: 0 clamp(1rem, 2vw, 2rem);
-    height: clamp(3rem, 4vw, 5rem);
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
-    border-radius: 999px;
-}
-.heroButtonContainer{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    width: 100%;
-}
-.landingPageRedirectButtonContainer{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.mutabilisLandingPageText,
-.landingPageExplanationText,
-.heroButtonContainer button {
-    pointer-events: auto;
-}
+
 .mutabilisLandingPageText,
 .landingPageExplanationText {
     width: fit-content;
     margin-inline: auto;
+}
+.heroButtonContainer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    width: 100%;
+}
+.signUpButtonhero {
+    height: clamp(3rem, 4vw, 5rem);
+    padding: 0 clamp(1rem, 2vw, 2rem);
+    border: none;
+    border-radius: 999px;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: #000000;
+    background-color: #ffffff;
+}
+.signUpButtonfooter {
+    height: clamp(3.5rem, 4vw, 5rem);
+    padding: 0 clamp(1.8rem, 2vw, 3rem);
+    border: none;
+    border-radius: 999px;
+    font-size: clamp(1.2rem, 2vw, 1.2rem);
+    color: white;
+    background-color: #1577ff;
+}
+.signUpButtonnavbar {
+    color: white;
+    background-color: #1577ff;
+    padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.6rem, 1vw, 1.2rem);
+    border: none;
+    border-radius: 999px;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+}
+.landingPageDemoRedirectButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(3rem, 4vw, 5rem);
+    padding: 0 clamp(1rem, 2vw, 2rem);
+    border: 1px solid #323232;
+    border-radius: 999px;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #131313;
+}
+
+.mutabilisLandingPageText,
+.landingPageExplanationText,
+.heroButtonContainer button,
+.heroButtonContainer a {
+    pointer-events: auto;
+}
+
+.landingPageFooterContainer {
+    padding-block: 32px;
+}
+
+.privacyPolicyLink {
+    text-decoration: none;
+    color: #3e3e3e;
+    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
 }

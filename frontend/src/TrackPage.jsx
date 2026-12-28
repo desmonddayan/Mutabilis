@@ -184,6 +184,7 @@ function TrackPage({session}){
             <div className="screen">
                 <HorizontalNavbar />
                 <div className="contentScreenTrack">
+                <div className="calendarContainer">
                     <div className="trackPageHeaderContainer">
                             <h2 className="monthAndYearTitle">{months[groundingSelectedMonth]} {groundingSelectedYear}</h2>
                         <div className="trackPageMonthChangeButtonContainer">
@@ -191,7 +192,6 @@ function TrackPage({session}){
                             <button className="calendarForwardButton" onClick={()=> forward()}><svg xmlns="http://www.w3.org/2000/svg" className={"chevronIcon chevronIconRightTrackPage"} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
                         </div>
                     </div>
-                    <hr className="popUpDividerLineOne"></hr>
                     <div className="weekDatesContainer">
                         {["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(day => (
                             <p className="weekDates" key={day}>
@@ -288,6 +288,7 @@ function TrackPage({session}){
                             </div>
                     </div>
                 </div>
+            </div>
             </div>
         </>
     )

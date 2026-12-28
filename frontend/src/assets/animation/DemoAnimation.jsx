@@ -13,7 +13,7 @@ import "./DemoAnimation.css";
   script. All data in it is example data, and the products are made up.
 */
 
-export default function DemoAnimation({ controls = false, className = "" }) {
+export default function DemoAnimation({ controls = false, className = "", startStep = 0, onStep, onStepProgress }) {
     const root = useRef(null);
 
     useEffect(() => {
@@ -84,7 +84,22 @@ export default function DemoAnimation({ controls = false, className = "" }) {
             var left=ms*0.7,last=performance.now();
             (function tick(){if(my!==runId)return;var now=performance.now();if(!paused&&visible)left-=now-last;last=now;if(left<=0)res();else setTimeout(tick,30)})();
         })}
-        var progress=setInterval(function(){if(!paused&&visible){elapsed+=100;var bar=$("prog");if(bar)bar.style.width=Math.min(100,elapsed/TOTAL*100)+"%"}},100);
+
+        var STEP_MS = [12000, 30000, 25000];   // rough length of each step in ms; adjust after measuring (see below)
+        var curStep = 0, stepElapsed = 0;
+        function setStep(i) {
+            console.log("step", curStep, "took", stepElapsed);   // use this to measure, then delete it
+            curStep = i; stepElapsed = 0;
+            if (onStep) onStep(i);
+        }
+
+        var progress=setInterval(function(){
+            if(!paused&&visible){
+                elapsed+=100;stepElapsed+=100;
+                var bar=$("prog");if(bar)bar.style.width=Math.min(100,elapsed/TOTAL*100)+"%";
+                if(onStepProgress)onStepProgress(Math.min(1,stepElapsed/STEP_MS[curStep]));
+            }
+        },100);
 
         async function type(el,text,speed,id,step){
             step=step||1;
@@ -161,123 +176,138 @@ export default function DemoAnimation({ controls = false, className = "" }) {
             return true;
         }
 
-        async function play(){
+        async function play(start){
             var id=++runId;reset();
             cam(720,405,1);curSet(1300,140,true);cursor.style.opacity="1";
-            cap("Your skin, tracked day by day");
-            await W(2200);if(id!==runId)return;
 
-            // open a day
-            var c6=$("c6");
-            await moveTo(c6);if(id!==runId)return;
-            await click();c6.classList.add("press");await W(350);
-            $("bar").classList.add("hide");$("overlay").classList.add("open");c6.classList.remove("press");
-            cap("Upload three photos: left, middle, right");
-            cam(480,353,1.5);curSet(700,600,true);
-            await W(1900);if(id!==runId)return;
-            var pn=rootEl.querySelectorAll(".pn");
-            for(var i=0;i<3;i++){
-                await moveTo(pn[i],0,60);if(id!==runId)return;
-                await click();pn[i].classList.add("on");await W(550);if(id!==runId)return;
+            if(start<=0){
+                setStep(0);
+                cap("Your skin, tracked day by day");
+                await W(2200);if(id!==runId)return;
+
+                // open a day
+                var c6=$("c6");
+                await moveTo(c6);if(id!==runId)return;
+                await click();c6.classList.add("press");await W(350);
+                $("bar").classList.add("hide");$("overlay").classList.add("open");c6.classList.remove("press");
+                cap("Upload three photos: left, middle, right");
+                cam(480,353,1.5);curSet(700,600,true);
+                await W(1900);if(id!==runId)return;
+                var pn=rootEl.querySelectorAll(".pn");
+                for(var i=0;i<3;i++){
+                    await moveTo(pn[i],0,60);if(id!==runId)return;
+                    await click();pn[i].classList.add("on");await W(550);if(id!==runId)return;
+                }
+                await W(700);if(id!==runId)return;
             }
-            await W(700);if(id!==runId)return;
 
-            // diary
-            cap("Write a diary note");
-            cam(960,353,1.5);
-            await W(900);
-            await moveTo($("diary"),0,-100);await click();
-            $("dtext").textContent="";$("diary").classList.add("has");
-            if(!await type($("dtext"),DIARY,22,id,4))return;
-            await W(600);
+            if(start<=1){
+                setStep(1);
+                if(start===1){   // starting here: open the day with its photos already uploaded
+                    $("bar").classList.add("hide");$("overlay").classList.add("open");
+                    rootEl.querySelectorAll(".pn").forEach(function(e){e.classList.add("on")});
+                }
+                cap("Write a diary note");
+                cam(960,353,1.5);
+                await W(900);
+                await moveTo($("diary"),0,-100);await click();
+                $("dtext").textContent="";$("diary").classList.add("has");
+                if(!await type($("dtext"),DIARY,22,id,4))return;
+                await W(600);
 
-            // routine: build it and search for products
-            cap("Build a routine and search for your products");
-            cam(520,405,1.4);focusRoutine();
-            await W(1700);if(id!==runId)return;
-            await moveTo($("addr"));await click();await tap($("addr"));
-            $("addr").style.display="none";$("rform").classList.add("on");$("rlab").textContent="New Routine";focusRoutine();
-            await W(700);if(id!==runId)return;
-            await moveTo($("rname"),-60,0);await click();
-            $("rname").classList.add("v");$("rnameT").textContent="";
-            if(!await type($("rnameT"),"Morning",80,id,1))return;
-            await moveTo($("oboth"));await click();$("oboth").classList.add("on");await W(500);if(id!==runId)return;
-            cap("Search a product, then pick it from the suggestions");
-            if(!await searchProduct(Q1,0,id))return;
-            if(!await searchProduct(Q2,0,id))return;
-            cap("Keep adding until the routine is complete");
-            cam(520,445,1.4);
-            await W(600);if(id!==runId)return;
-            for(var e=0;e<EXTRA.length;e++){
-                list.push(EXTRA[e]);renderList();focusRoutine();
-                await W(650);if(id!==runId)return;
+                // routine: build it and search for products
+                cap("Build a routine and search for your products");
+                cam(520,405,1.4);focusRoutine();
+                await W(1700);if(id!==runId)return;
+                await moveTo($("addr"));await click();await tap($("addr"));
+                $("addr").style.display="none";$("rform").classList.add("on");$("rlab").textContent="New Routine";focusRoutine();
+                await W(700);if(id!==runId)return;
+                await moveTo($("rname"),-60,0);await click();
+                $("rname").classList.add("v");$("rnameT").textContent="";
+                if(!await type($("rnameT"),"Morning",80,id,1))return;
+                await moveTo($("oboth"));await click();$("oboth").classList.add("on");await W(500);if(id!==runId)return;
+                cap("Search a product, then pick it from the suggestions");
+                if(!await searchProduct(Q1,0,id))return;
+                if(!await searchProduct(Q2,0,id))return;
+                cap("Keep adding until the routine is complete");
+                cam(520,445,1.4);
+                await W(600);if(id!==runId)return;
+                for(var e=0;e<EXTRA.length;e++){
+                    list.push(EXTRA[e]);renderList();focusRoutine();
+                    await W(650);if(id!==runId)return;
+                }
+                await W(1800);if(id!==runId)return;
+                await moveTo($("rsubmit"));await click();await tap($("rsubmit"));
+                $("rform").classList.remove("on");$("addr").style.display="";$("rlab").textContent="Routine";
+                $("saved").classList.add("on");focusRoutine();
+                await W(700);if(id!==runId)return;
+                await moveTo($("chk"));await click();$("chk").classList.add("on");await W(700);if(id!==runId)return;
+
+                // lifestyle
+                cap("Log sleep, water and stress");
+                setScroll(offY($("life"))-40);cam(960,470,1.5);
+                await W(1500);if(id!==runId)return;
+                await moveTo($("sp"));await click();$("sp").classList.add("press");$("sv").textContent="9 Hours";await W(300);$("sp").classList.remove("press");
+                await moveTo($("cupsb"));await click();$("cupsb").classList.add("press");$("cupsb").textContent="Litres";$("wv").textContent="2 Cups";await W(300);$("cupsb").classList.remove("press");
+                await moveTo($("stp"));await click();$("stp").classList.add("press");$("stv").textContent="Mild";await W(300);$("stp").classList.remove("press");
+                await W(800);if(id!==runId)return;
+
+                // save
+                cap("Submit the entry");
+                cam(720,560,1.3);
+                await moveTo($("save"));await click();await tap($("save"));await W(300);
+                $("overlay").classList.remove("open");$("bar").classList.remove("hide");
+                cam(720,405,1);curSet(1100,420);
+                await W(1200);$("c6").classList.add("has");
+                cap("Every day joins your timeline");
+                await W(2400);if(id!==runId)return;
             }
-            await W(1800);if(id!==runId)return;
-            await moveTo($("rsubmit"));await click();await tap($("rsubmit"));
-            $("rform").classList.remove("on");$("addr").style.display="";$("rlab").textContent="Routine";
-            $("saved").classList.add("on");focusRoutine();
-            await W(700);if(id!==runId)return;
-            await moveTo($("chk"));await click();$("chk").classList.add("on");await W(700);if(id!==runId)return;
+            if(start<=2){
+                setStep(2);
+                if(start===2){ $("c6").classList.add("has"); }   // starting here: 6 Nov is already logged
+                cap("Turn on select mode to compare days");
+                cam(720,622,1);
+                await moveTo($("selbtn"));await W(300);if(id!==runId)return;
+                await click();await tap($("selbtn"));$("selbtn").classList.add("on");await W(900);
+                cap("Pick up to three days");
+                var picks=[2,5,6],txt=[];
+                for(var k=0;k<3;k++){
+                    var c=$("c"+picks[k]);
+                    await moveTo(c);if(id!==runId)return;
+                    await click();c.classList.add("sel");txt.push("2026-11-0"+picks[k]);
+                    $("selrow").classList.add("on");
+                    $("chips").innerHTML=txt.map(function(t){return '<div class="chip">'+t+'</div>'}).join("");
+                    await W(500);
+                }
+                await W(800);if(id!==runId)return;
 
-            // lifestyle
-            cap("Log sleep, water and stress");
-            setScroll(offY($("life"))-40);cam(960,470,1.5);
-            await W(1500);if(id!==runId)return;
-            await moveTo($("sp"));await click();$("sp").classList.add("press");$("sv").textContent="9 Hours";await W(300);$("sp").classList.remove("press");
-            await moveTo($("cupsb"));await click();$("cupsb").classList.add("press");$("cupsb").textContent="Litres";$("wv").textContent="2 Cups";await W(300);$("cupsb").classList.remove("press");
-            await moveTo($("stp"));await click();$("stp").classList.add("press");$("stv").textContent="Mild";await W(300);$("stp").classList.remove("press");
-            await W(800);if(id!==runId)return;
+                // chat
+                cap("Ask about your skin");
+                await moveTo($("typed"),-250,0);await click();
+                $("typed").classList.add("has");
+                if(!await type($("typed"),QUESTION,38,id,1))return;
+                await W(500);
+                await moveTo($("send"));await click();await tap($("send"));
+                $("typed").textContent=PH;$("typed").classList.remove("has");
+                $("selrow").classList.remove("on");$("chips").innerHTML="";$("selbtn").classList.remove("on");
+                rootEl.querySelectorAll(".cell.sel").forEach(function(e){e.classList.remove("sel")});
+                $("uq").textContent=QUESTION;$("uq").classList.add("on");$("wait").classList.add("on");
+                cap("");
+                cam(720,CHAT_TOP+390,1);
+                await W(3000);if(id!==runId)return;
+                var a=$("aiq");$("wait").classList.remove("on");$("aiw").classList.add("on");a.textContent="";
+                if(!await type(a,ANSWER,16,id,3))return;
+                await W(2600);if(id!==runId)return;
 
-            // save
-            cap("Submit the entry");
-            cam(720,560,1.3);
-            await moveTo($("save"));await click();await tap($("save"));await W(300);
-            $("overlay").classList.remove("open");$("bar").classList.remove("hide");
-            cam(720,405,1);curSet(1100,420);
-            await W(1200);$("c6").classList.add("has");
-            cap("Every day joins your timeline");
-            await W(2400);if(id!==runId)return;
+                cursor.style.opacity="0";
+                cam(720,405,1);cap("Mutabilis. Know what your skin responds to.");
+                await W(4200);if(id!==runId)return;
+                cap("");await W(900);
+            }
+
 
             // select dates
-            cap("Turn on select mode to compare days");
-            cam(720,622,1);
-            await moveTo($("selbtn"));await W(300);if(id!==runId)return;
-            await click();await tap($("selbtn"));$("selbtn").classList.add("on");await W(900);
-            cap("Pick up to three days");
-            var picks=[2,5,6],txt=[];
-            for(var k=0;k<3;k++){
-                var c=$("c"+picks[k]);
-                await moveTo(c);if(id!==runId)return;
-                await click();c.classList.add("sel");txt.push("2026-11-0"+picks[k]);
-                $("selrow").classList.add("on");
-                $("chips").innerHTML=txt.map(function(t){return '<div class="chip">'+t+'</div>'}).join("");
-                await W(500);
-            }
-            await W(800);if(id!==runId)return;
-
-            // chat
-            cap("Ask about your skin");
-            await moveTo($("typed"),-250,0);await click();
-            $("typed").classList.add("has");
-            if(!await type($("typed"),QUESTION,38,id,1))return;
-            await W(500);
-            await moveTo($("send"));await click();await tap($("send"));
-            $("typed").textContent=PH;$("typed").classList.remove("has");
-            $("selrow").classList.remove("on");$("chips").innerHTML="";$("selbtn").classList.remove("on");
-            rootEl.querySelectorAll(".cell.sel").forEach(function(e){e.classList.remove("sel")});
-            $("uq").textContent=QUESTION;$("uq").classList.add("on");$("wait").classList.add("on");
-            cap("");
-            cam(720,CHAT_TOP+390,1);
-            await W(3000);if(id!==runId)return;
-            var a=$("aiq");$("wait").classList.remove("on");$("aiw").classList.add("on");a.textContent="";
-            if(!await type(a,ANSWER,16,id,3))return;
-            await W(2600);if(id!==runId)return;
-
-            cursor.style.opacity="0";
-            cam(720,405,1);cap("Mutabilis. Know what your skin responds to.");
-            await W(4200);if(id!==runId)return;
-            cap("");await W(900);
-            if(id===runId)play();
+            if(id===runId)play(0);
         }
 
         function still(){
@@ -291,11 +321,12 @@ export default function DemoAnimation({ controls = false, className = "" }) {
 
         var pp=$("pp"),rp=$("rp");
         var onPause=function(){paused=!paused;pp.textContent=paused?"Play":"Pause"};
-        var onReplay=function(){paused=false;if(pp)pp.textContent="Pause";cursor.style.opacity="1";play()};
+        var onReplay=function(){paused=false;if(pp)pp.textContent="Pause";cursor.style.opacity="1";play(0)};
         if(pp)pp.addEventListener("click",onPause);
         if(rp)rp.addEventListener("click",onReplay);
 
-        if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)still();else play();
+        if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)still();else play(startStep);
+
 
         return function(){
             runId++; // cancels any running timeline
