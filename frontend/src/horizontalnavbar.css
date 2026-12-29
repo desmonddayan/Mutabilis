@@ -9,7 +9,7 @@
 .applicationnavbar {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100dvh;
     width: var(--nav-w);
     flex: none;
     box-sizing: border-box;
@@ -103,7 +103,10 @@
     .applicationnavbar {
         position: fixed;
         top: 0;
+        bottom: 0;
         left: 0;
+        height: auto;
+        padding-bottom: calc(var(--nav-top) + env(safe-area-inset-bottom));
         box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
     }
     .applicationnavbar.collapsed { box-shadow: none; }
