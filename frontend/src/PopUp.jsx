@@ -273,9 +273,9 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                 waterUnitState,
                 stressUnit,
                 sleepCount,
-                leftFacePhotoPath: paths.left ?? null,
-                middleFacePhotoPath: paths.middle ?? null,
-                rightFacePhotoPath: paths.right ?? null,
+                leftFacePhotoPath: paths.left ?? savedDailyEntry?.leftFacePhotoPath ?? null,
+                middleFacePhotoPath: paths.middle ?? savedDailyEntry?.middleFacePhotoPath ?? null,
+                rightFacePhotoPath: paths.right ?? savedDailyEntry?.rightFacePhotoPath ?? null,
                 routineIds: selectedRoutineArray
             })
         })
@@ -284,7 +284,6 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
 
     return (
         <>
-            <div className="popUpBackgroundBlur" onClick={() => {setPopUpStateFalse(); setIsRecordingFalse()}}></div>
             <div className="popUpContainer">
                 <div className="popUpHeaderContainer">
                     <div className="popUpDateAndButtonContainer">
@@ -308,7 +307,6 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                         ) : (
                                             <div className="textMiddlePhotoContainer">
                                                 <p className="textOne">Left</p>
-                                                <p className="textTwo">Tap & Drag to Upload</p>
                                             </div>
                                         )}
                                     </label>
@@ -322,7 +320,6 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                         ) : (
                                             <div className="textMiddlePhotoContainer">
                                                 <p className="textOne">Middle</p>
-                                                <p className="textTwo">Tap & Drag to Upload</p>
                                             </div>
                                         )}
                                     </label>
@@ -336,7 +333,6 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                         ) : (
                                             <div className="textMiddlePhotoContainer">
                                                 <p className="textOne">Right</p>
-                                                <p className="textTwo">Tap & Drag to Upload</p>
                                             </div>
                                         )}
                                     </label>
@@ -347,7 +343,7 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
 
                         <div className="popUpDiaryContainer">
                             <div className="photosTitleContainer">
-                                <p className="headlineText">Diary (Journal Every Event)</p>
+                                <p className="headlineText">Diary</p>
                              </div>
                             <DiaryEntry
                                 recognitionRef = {recognitionRef}
@@ -373,9 +369,13 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                 <div className="singleLifeStyleFactorContainer">
                                     <p className="factor">Sleep</p>
                                     <div className="counterContainer">
-                                        <button className="counterButton" onClick={() => {if(sleepCount > 0){setSleepCount(sleepCount - 1)}}}><b>-</b></button>
+                                        <button className="counterButton" onClick={() => {if(sleepCount > 0){setSleepCount(sleepCount - 1)}}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                            <path d="M1 6h10" />
+                                        </svg></button>
                                         <p className="countedCounter">{sleepCount} {sleepCount === 1 ? 'Hour': 'Hours'}</p>
-                                        <button className="counterButton" onClick={() => {if(sleepCount < 24){setSleepCount(sleepCount + 1)}}}><b>+</b></button>
+                                        <button className="counterButton" onClick={() => {if(sleepCount < 24){setSleepCount(sleepCount + 1)}}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                            <path d="M6 1v10M1 6h10" />
+                                        </svg></button>
                                     </div>
                                 </div>
                                 <div className="singleLifeStyleFactorContainer">
@@ -389,9 +389,13 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                         </div>
                                     </div>
                                     <div className="counterContainer">
-                                        <button className="counterButton" onClick={() => {if(waterCount > 0){const next = waterCount - 0.25; setWaterCount(next); waterUnitFunction(next)}}}><b>-</b></button>
+                                        <button className="counterButton" onClick={() => {if(waterCount > 0){const next = waterCount - 0.25; setWaterCount(next); waterUnitFunction(next)}}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                            <path d="M1 6h10" />
+                                        </svg></button>
                                         <p className="countedCounter">{waterCount} {waterUnitState}</p>
-                                        <button className="counterButton" onClick={() => {setWaterCount(waterCount + 0.25); waterUnitFunction()}}><b>+</b></button>
+                                        <button className="counterButton" onClick={() => {setWaterCount(waterCount + 0.25); waterUnitFunction()}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                            <path d="M6 1v10M1 6h10" />
+                                        </svg></button>
                                     </div>
                                 </div>
                                 <div className="singleLifeStyleFactorContainerOne">

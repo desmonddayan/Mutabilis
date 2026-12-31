@@ -9,8 +9,8 @@
     font-size: clamp(0.6rem, 1vw, 0.7rem);
 }
 .homePageRoutineTextpopUp{
-    color: #2b2b2b;
-    font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    color: #ffffff;
+    font-size: var(--text-heading);
 }
 .routineTextDividerButtonContainer{
     box-sizing: border-box;
@@ -173,7 +173,7 @@
 .timeButtonStyleGraypopUp{
     border: none;
     color: white;
-    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    font-size: var(--text-small);
     background-color: rgba(20,20,23);
 }
 .timeButtonStyleBluepopUp{
@@ -522,7 +522,7 @@
     color: white;
 }
 .routineName{
-    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    font-size: var(--text-body);
 }
 .productName{
     font-size: clamp(0.7rem, 2.5vw, 0.9rem);

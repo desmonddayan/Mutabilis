@@ -1,38 +1,26 @@
 .getOutOfPopUpButton{
     height: clamp(1.5rem, 2vw, 2.5rem);
     width: clamp(1.5rem, 2vw, 2.5rem);
-    font-size: clamp(0.6rem, 2vw, 0.8rem);
+    font-size: clamp(0.6rem, 2vw, 1rem);
     border: 1px solid rgba(45,45,45);
-    border-radius: clamp(0.3rem, 2vw, 0.4rem);
+    border-radius: 100%;
+    padding: clamp(0.7rem, 2vw, 1rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: rgba(9,9,9);
     color: white;
 }
 .popUpContainer{
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 95%;
+    inset: 0;
     z-index: 1001;
-    background-color: rgba(9,9,9);
+    background-color: rgb(9,9,9);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid rgba(45,45,45);
-    border-radius: 0.6rem;
     box-sizing: border-box;
-
-}
-.popUpBackgroundBlur{
-    z-index: 1000;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    position: fixed;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(3px);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 .popUpHeaderContainer{
     width: 100%;
@@ -59,15 +47,17 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 .popUpBodyContainer{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     width: 100%;
     display: flex;
     flex-direction: column;
     scrollbar-width: none;
     align-items: center;
-    overflow-y: scroll;
     box-sizing: border-box;
     padding: clamp(0.5rem, 2vw, 0.6rem) clamp(1rem, 2vw, 2rem);
-    height: clamp(67vh, 45vw, 80vh);
+    height: 80dvh;
 }
 .photoAndDiaryContainer{
     width: 100%;
@@ -101,6 +91,7 @@
     border-radius: clamp(0.2rem, 0.5vw, 1rem);
     cursor: pointer;
     align-items: center;
+    border: 1px dashed #272727;
     justify-content: center;
 }
 .popUpFaceCardImageUpload:hover {
@@ -108,7 +99,7 @@
 }
 .textOne{
     color: #ffffff;
-    font-size: clamp(0.7rem, 2.5vw, 1rem);
+    font-size: var(--text-small);
 }
 .textTwo{
     color: #1577FF;
@@ -158,8 +149,8 @@
     gap: 0.3rem;
 }
 .headlineText{
-    color: #2b2b2b;
-    font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    color: #ffffff;
+    font-size: var(--text-heading);
 }
 .saveEntryButton{
     background-color: #1577FF;
@@ -231,11 +222,11 @@
 }
 
 .factor{
-    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    font-size: var(--text-body);
 }
 .countedCounter{
     width: clamp(4rem, 4vw, 6rem);
-    font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+    font-size: var(--text-body);
     text-align: center;
     align-self: center;
 }
@@ -256,7 +247,7 @@
     gap: 0.5rem;
 }
 .waterUnitButton{
-    font-size: clamp(0.6rem, 2vw, 0.8rem);
+    font-size: var(--text-small);
     padding: clamp(0.1rem, 0.5vw, 0.1rem) clamp(0.5rem, 1vw, 0.7rem);
     border: 1px solid rgba(45,45,45);
     border-radius: clamp(0.1rem, 1vw, 0.3rem);
@@ -264,16 +255,26 @@
     background-color: rgba(20,20,23);
     color: white;
 }
-.counterButton{
-    height: 1.5rem;
+.counterButton {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
-    border: none;
-    border-radius: 0.3rem;
-    background-color: rgba(20,20,23);
-    color: #1577FF;
+    flex-shrink: 0;
+    font-size: clamp(0.6rem, 0.4rem + 0.3vw, 0.8rem);
+    line-height: 1;
+    padding: 0.6em;
+    border: 1px solid rgb(45, 45, 45);
+    border-radius: 50%;
+    background-color: rgb(20, 20, 23);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.counterButton svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+    flex-shrink: 0;
 }
 .waterUnitButtonContainer{
     display: flex;

@@ -24,3 +24,22 @@ html {
 html, body {
     overscroll-behavior: none;
 }
+:root {
+    /* PAGE TITLES: the date at the top, "November 2026" */
+    --text-title: clamp(1.5rem, 1.314rem + 0.762vw, 2rem);
+
+    /* SECTION HEADINGS: Photos, Diary, Routine, Lifestyle */
+    --text-heading: clamp(1rem, 0.954rem + 0.19vw, 1.125rem);
+
+    /* MAIN TEXT: diary text, inputs, buttons, Sleep / Water / Stress */
+    --text-body: 1rem;
+
+    /* SMALL TEXT: tags, the Cups button, Left / Middle / Right */
+    --text-small: 0.875rem;
+
+    /* TINY TEXT: "Tap & Drag to Upload", captions, timestamps */
+    --text-tiny: 0.75rem;
+
+    /* SPACING: gaps between sections, padding inside containers */
+    --space: clamp(1rem, 0.814rem + 0.762vw, 1.5rem);
+}
