@@ -240,11 +240,17 @@ export default function Routine({session, parentIndex, selectedRoutineArray, set
             setSelectedRoutineArray([...selectedRoutineArray, routineId]);
         }
     }
+    useEffect(() => {
+        if(routineTime === "") setRoutineTime("AMPM")
+    }, [routineTime])
+
     const timeButtons = (
         <div className="timeSetButtonContainer">
-            <button className={`${timeButtonStyleOne}${parentIndex}`} onClick={() => {setRoutineTime("AM"); handleTimeButtonClick(1)}}>AM</button>
-            <button className={`${timeButtonStyleTwo}${parentIndex}`} onClick={() => {setRoutineTime("PM"); handleTimeButtonClick(2)}}>PM</button>
-            <button className={`${timeButtonStyleThree}${parentIndex}`} onClick={() => {setRoutineTime("AMPM"); handleTimeButtonClick(3)}}>AM&#183;PM</button>
+            <select className={`timeButtonStyleGray${parentIndex}`} value={routineTime || "AMPM"} onChange={(event) => setRoutineTime(event.target.value)}>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+                <option value="AMPM">Both</option>
+            </select>
         </div>
     )
 

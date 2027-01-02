@@ -282,6 +282,19 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
         await refreshState?.();
     }
 
+    const plusIcon = (
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1577FF" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M11 2v18M2 11h18" /></svg>
+    )
+    const pickerArrows = (
+        <svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="#8e8e93" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.5 5l3-3 3 3M1.5 9l3 3 3-3" /></svg>
+    )
+    const minusIcon = (
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M2 8h12" /></svg>
+    )
+    const addIcon = (
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12" /></svg>
+    )
+
     return (
         <>
             <div className="popUpContainer">
@@ -290,14 +303,23 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                         <div>
                             <h2 className="popUpDate">{day} {months[month]} {year}</h2>
                         </div>
-                        <button className="getOutOfPopUpButton" onClick={() => {setPopUpStateFalse(); setIsRecordingFalse()}}>X</button>
+                        <div className="popUpHeaderActions">
+                            {savedDailyEntry ? (
+                                <button className="saveEntryButton" type="button" onClick={async ()=>{setIsRecordingFalse(); await handleDailyEntryUpdate(diaryEntry, sleepCount, waterCount, waterUnitState, stressUnit, selectedRoutineArray); setPopUpStateFalse();}}>Save</button>
+                            ) : (
+                                <button className="saveEntryButton" type="button" onClick={async ()=>{setIsRecordingFalse(); await handleDailyEntry(diaryEntry, sleepCount, waterCount, waterUnitState, stressUnit, selectedRoutineArray); setPopUpStateFalse()}}>Save</button>
+                            )}
+                            <button className="getOutOfPopUpButton" type="button" aria-label="Close" onClick={() => {setPopUpStateFalse(); setIsRecordingFalse()}}>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <hr className="popUpDividerLine"></hr>
                 <div className="popUpBodyContainer">
                     <div className="photoAndDiaryContainer">
                         <div className="popUpPhotoContainer">
-                            <p className="headlineText">Photos</p>
+                            <p className="sectionHeading">Photos</p>
                             <div className="triplePhotosContainer">
                                 <div className="photoContainer">
                                     <input style={{display: "none"}} type="file" id="photoUploadLeft" accept="image/*" onChange={(e) => handlePhotoSubmission("left", e)}/>
@@ -306,6 +328,7 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                             <img className="uploadedPhotoContainer" src={leftFacePhoto} alt=""/>
                                         ) : (
                                             <div className="textMiddlePhotoContainer">
+                                                {plusIcon}
                                                 <p className="textOne">Left</p>
                                             </div>
                                         )}
@@ -319,6 +342,7 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                             <img className="uploadedPhotoContainer" src={middleFacePhoto} alt=""/>
                                         ) : (
                                             <div className="textMiddlePhotoContainer">
+                                                {plusIcon}
                                                 <p className="textOne">Middle</p>
                                             </div>
                                         )}
@@ -332,6 +356,7 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                                             <img className="uploadedPhotoContainer" src={rightFacePhoto} alt=""/>
                                         ) : (
                                             <div className="textMiddlePhotoContainer">
+                                                {plusIcon}
                                                 <p className="textOne">Right</p>
                                             </div>
                                         )}
@@ -363,70 +388,52 @@ export function PopUp({popUpState, setPopUpStateFalse, day, month, year, session
                         </div>
                         <div className="lifeStyleFactorContainer">
                             <div className="lifeStyleFactorHeadlineTextContainer">
-                                <p className="headlineText">Lifestyle</p>
+                                <p className="sectionHeading">Lifestyle</p>
                             </div>
                             <div className="lifeStyleFactorCountContainer">
                                 <div className="singleLifeStyleFactorContainer">
                                     <p className="factor">Sleep</p>
-                                    <div className="counterContainer">
-                                        <button className="counterButton" onClick={() => {if(sleepCount > 0){setSleepCount(sleepCount - 1)}}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                            <path d="M1 6h10" />
-                                        </svg></button>
-                                        <p className="countedCounter">{sleepCount} {sleepCount === 1 ? 'Hour': 'Hours'}</p>
-                                        <button className="counterButton" onClick={() => {if(sleepCount < 24){setSleepCount(sleepCount + 1)}}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                            <path d="M6 1v10M1 6h10" />
-                                        </svg></button>
+                                    <p className="factorValue">{sleepCount} {sleepCount === 1 ? 'Hour': 'Hours'}</p>
+                                    <div className="stepper">
+                                        <button type="button" aria-label="Decrease sleep" onClick={() => {if(sleepCount > 0){setSleepCount(sleepCount - 1)}}}>{minusIcon}</button>
+                                        <button type="button" aria-label="Increase sleep" onClick={() => {if(sleepCount < 24){setSleepCount(sleepCount + 1)}}}>{addIcon}</button>
                                     </div>
                                 </div>
                                 <div className="singleLifeStyleFactorContainer">
-                                    <div className="waterIntakeContainer">
-                                        <p className="factor">Water</p>
-                                        <div className="waterUnitButtonContainer">
-                                            {waterUnitState === "Litres" || waterUnitState === "Litre" ?
-                                                (<button className="waterUnitButton" onClick={() => setWaterUnitState("Cups")}>Cups</button>)
-                                                : (<button className="waterUnitButton" onClick={() => setWaterUnitState("Litres")}>Litres</button>)
-                                        }
-                                        </div>
+                                    <p className="factor">Water</p>
+                                    <div className="valuePicker">
+                                        <span>{waterCount} {waterUnitState}</span>
+                                        {pickerArrows}
+                                        <select aria-label="Water unit" value={waterUnitState === "Litres" || waterUnitState === "Litre" ? "Litres" : "Cups"} onChange={(e) => setWaterUnitState(e.target.value)}>
+                                            <option value="Litres">Litres</option>
+                                            <option value="Cups">Cups</option>
+                                        </select>
                                     </div>
-                                    <div className="counterContainer">
-                                        <button className="counterButton" onClick={() => {if(waterCount > 0){const next = waterCount - 0.25; setWaterCount(next); waterUnitFunction(next)}}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                            <path d="M1 6h10" />
-                                        </svg></button>
-                                        <p className="countedCounter">{waterCount} {waterUnitState}</p>
-                                        <button className="counterButton" onClick={() => {setWaterCount(waterCount + 0.25); waterUnitFunction()}}>  <svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                            <path d="M6 1v10M1 6h10" />
-                                        </svg></button>
+                                    <div className="stepper">
+                                        <button type="button" aria-label="Decrease water" onClick={() => {if(waterCount > 0){const next = waterCount - 0.25; setWaterCount(next); waterUnitFunction(next)}}}>{minusIcon}</button>
+                                        <button type="button" aria-label="Increase water" onClick={() => {setWaterCount(waterCount + 0.25); waterUnitFunction()}}>{addIcon}</button>
                                     </div>
                                 </div>
-                                <div className="singleLifeStyleFactorContainerOne">
+                                <div className="singleLifeStyleFactorContainer">
                                     <p className="factor">Stress</p>
-                                    <div className="counterContainer">
-                                        <button className="counterButton" onClick={() => {if(stressCount > 0){const next = stressCount - 1; setStressCount(next); stressUnitFunction(next)}}}><svg xmlns="http://www.w3.org/2000/svg" className={"chevronIconchevronIconLeftBlue"} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
-                                            <p className="countedCounter">{stressUnit}</p>
-                                        <button className="counterButton" onClick={() => {if(stressCount < 4){const next = stressCount + 1; setStressCount(next); stressUnitFunction(next)}}}><svg xmlns="http://www.w3.org/2000/svg" className={"chevronIconchevronIconRightBlue"} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+                                    <div className="valuePicker">
+                                        <span>{stressUnit}</span>
+                                        {pickerArrows}
+                                        <select aria-label="Stress level" value={stressUnit} onChange={(e) => {const levels = ["None", "Mild", "Moderate", "High", "Severe"]; setStressUnit(e.target.value); setStressCount(levels.indexOf(e.target.value))}}>
+                                            <option value="None">None</option>
+                                            <option value="Mild">Mild</option>
+                                            <option value="Moderate">Moderate</option>
+                                            <option value="High">High</option>
+                                            <option value="Severe">Severe</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <hr className="popUpDividerLine"></hr>
-                <div className="submitButtonContainer">
                     {savedDailyEntry ? (
-                            <div className="submitAndDeleteEntryContainer">
-                                <div className="submitAndDeleteEntryInnerContainer1"></div>
-                                <div className="submitAndDeleteEntryInnerContainer2">
-                                    <button className="saveEntryButton" onClick={async ()=>{setIsRecordingFalse(); await handleDailyEntryUpdate(diaryEntry, sleepCount, waterCount, waterUnitState, stressUnit, selectedRoutineArray); setPopUpStateFalse();}}><b>Save</b></button>
-                                </div>
-                                <div className="submitAndDeleteEntryInnerContainer3">
-                                    <button className="deleteEntryButton" onClick={() => handleDailyEntryDelete(date)}>Delete Entry</button>
-                                </div>
-
-
-                            </div>
-                    ) : (
-                        <button className="saveEntryButton" onClick={async ()=>{setIsRecordingFalse(); await handleDailyEntry(diaryEntry, sleepCount, waterCount, waterUnitState, stressUnit, selectedRoutineArray); setPopUpStateFalse()}}><b>Submit</b></button>
-                    )}
+                        <button className="deleteEntryButton" type="button" onClick={() => handleDailyEntryDelete(date)}>Delete Entry</button>
+                    ) : null}
                 </div>
             </div>
         </>

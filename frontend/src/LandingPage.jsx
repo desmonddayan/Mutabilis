@@ -42,13 +42,24 @@ function LandingPage() {
                         <p className="landingPageExplanationText">Track your skin with only three photos and a diary entry everyday, and know what is truly affecting your skin.</p>
                         <div className="heroButtonContainer">
                             <SignUpButton text={"Start Tracking"} version={"hero"} />
-                            <a href="#demo" className="landingPageDemoRedirectButton">Watch the Demo</a>
+                            <button
+                                type="button"
+                                className="landingPageDemoRedirectButton"
+                                onClick={() =>
+                                    document.getElementById("demo")?.scrollIntoView({
+                                        behavior: "smooth",
+                                        block: window.innerWidth <= 1100 ? "start" : "center",
+                                    })
+                                }
+                            >
+                                Watch the Demo
+                            </button>
                         </div>
                     </div>
                 </section>
 
-                <section id="demo" className="demoSection">
-                    <div className="demoContainer">
+                <section className="demoSection">
+                    <div className="demoContainer" id="demo">
                         <h2 className="sectionTitle">Here's how to start.</h2>
                         <DemoSection />
                     </div>

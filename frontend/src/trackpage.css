@@ -43,7 +43,7 @@
 .weekDates {
     color: white;
     display: flex;
-    font-size: clamp(0.5rem, 1.5vw, 0.9rem);
+    font-size: var(--text-small);
     align-items: center;
     justify-content: center;
     min-width: 0;
@@ -57,7 +57,7 @@
 }
 .monthAndYearTitle{
     color:white;
-    font-size: clamp(1rem, 2.5vw, 2rem);
+    font-size: var(--text-title);
 }
 .trackPageHeaderContainer{
     margin-top: 3rem;
@@ -73,7 +73,7 @@
     width: clamp(1.5rem, 3vw, 3rem);
     height: clamp(1.5rem, 3vw, 3rem);
     border: 1px solid rgba(45,45,45);
-    font-size: clamp(0.6rem, 1.5vw, 1.5rem);
+    font-size: var(--text-body);
     background-color: #090909;
     color: white;
     border-radius: 50%;
@@ -83,7 +83,7 @@
     width: clamp(1.5rem, 3vw, 3rem);
     height: clamp(1.5rem, 3vw, 3rem);
     border: 1px solid rgba(45,45,45);
-    font-size: clamp(0.6rem, 1.5vw, 1.5rem);
+    font-size: var(--text-body);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -161,7 +161,7 @@
     resize: none;
     overflow-y: auto;
     max-height: 8rem;
-    font-size: max(16px, var(--font));
+    font-size: var(--text-body);
     line-height: var(--line);
     padding: var(--pad);
     padding-right: 0;
@@ -175,7 +175,7 @@
     background-color: transparent;
     border: none;
     color: white;
-    font-size: var(--line);
+    font-size: var(--text-body);
 }
 .sendIcon{
     display: block;
@@ -213,7 +213,7 @@
     padding: clamp(0.3rem, 1vw, 0.4rem) clamp(0.5rem, 1vw, 1rem);
     border: 1px solid rgba(45,45,45);
     box-sizing: border-box;
-    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    font-size: var(--text-tiny);
     border-radius: 0.3rem;
     flex-shrink: 0;
     white-space: nowrap;
@@ -234,7 +234,7 @@
     overflow-x: auto;
     color: white;
     background-color: transparent;
-    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    font-size: var(--text-tiny);
     box-sizing: border-box;
     align-items: center;
     gap: 0.5rem;
@@ -255,7 +255,7 @@
     background-color: transparent;
     border: none;
     color: white;
-    font-size: var(--line);
+    font-size: var(--text-body);
 }
 .chatButtonContainer{
     height: calc(var(--line) + var(--pad) * 2);
@@ -269,7 +269,7 @@
 .chatHistoryMessageContaineruser{
     max-width: 90%;
     color: white;
-    font-size: 1rem;
+    font-size: var(--text-body);
     background-color: rgba(20,20,23);
     border-radius: 0.3rem;
     box-sizing: border-box;
@@ -284,7 +284,7 @@
     box-sizing: border-box;
     background-color: transparent;
     padding: 0.2rem;
-    font-size: 1rem;
+    font-size: var(--text-body);
 }
 .individualMessageContaineruser{
     display: flex;
@@ -298,7 +298,7 @@
     display: flex;
     background-color: transparent;
     margin-top: 1rem;
-    font-size: 1rem;
+    font-size: var(--text-body);
     line-height: 1.8;
     padding: 0.5rem clamp(1rem, 4vw, 6rem);
     box-sizing: border-box;
@@ -328,7 +328,7 @@
     justify-content: center;
     align-items: center;
     background-color: transparent;
-    font-size: clamp(0.7rem, 2vw, 1rem);
+    font-size: var(--text-small);
     box-sizing: border-box;
     border:none;
     color: #3e3e3e;

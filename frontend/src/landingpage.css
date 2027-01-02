@@ -3,7 +3,7 @@
     margin-inline: auto;
 }
 .demoContainer{
-    width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px));
+    width: min(1440px, 100% - 2 * clamp(16px, 4vw, 48px));
     margin-inline: auto;
 }
 .demoSection {
@@ -14,7 +14,7 @@
 
 }
 .signUpFooterContainer{
-    width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px));
+    width: min(1440px, 100% - 2 * clamp(16px, 4vw, 48px));
     margin-inline: auto;
     background-color: white;
     border-radius: clamp(1.5rem, 6vw, 3rem);
@@ -176,6 +176,8 @@
     text-decoration: none;
     color: #ffffff;
     background-color: #131313;
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .mutabilisLandingPageText,

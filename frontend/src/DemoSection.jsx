@@ -26,8 +26,8 @@ function DemoSection() {
           <span className="stepHead">
             <img className="stepDot" src={orbDataUrl(s.colors)} alt="" />
             <span>
-              <small>{s.label}</small>
-              <b>{s.title}</b>
+              <p className="landingPageStepLabel">{s.label}</p>
+              <p className="landingPageStepName">{s.title}</p>
             </span>
           </span>
                         <span className="stepDesc"><span>{s.text}</span></span>
